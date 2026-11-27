@@ -1,9 +1,9 @@
 cask "kayet" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.15.4"
-  sha256 arm:   "ec6bd6a60dd6ff5ffa1c7d25fcad153032ae849d0a62acf2a3833ee239d5ee9e",
-         intel: "8a4006a51704b33f443495e92f8e27203256e3b517c8143b11e4cae232bab1ec"
+  version "0.15.5"
+  sha256 arm:   "4ba4311983dd172ace758ab9931ed92608812947c9bdee2a1d059d00bfd262cc",
+         intel: "572859d575c705cfa9762825b9af7563511c9f1aab5e34db16409b06726acaf0"
 
   url "https://github.com/pwittchen/kayet/releases/download/v#{version}/kayet-macos-#{arch}.dmg"
   name "kayet"
