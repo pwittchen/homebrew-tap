@@ -18,6 +18,7 @@ repo_of() {
     case "$1" in
         jrs) echo pwittchen/jrs ;;
         kayet) echo pwittchen/kayet ;;
+        nodio) echo pwittchen/nodio ;;
         nox) echo pwittchen/nox ;;
         *) echo "error: no source repo known for '$1'" >&2; exit 1 ;;
     esac
@@ -81,15 +82,16 @@ update_kayet() {
     mv "$file.new" "$file"
 }
 
-# Rewrites the version and checksum of Casks/nox.rb for <version>, from the
-# digest GitHub records for the release's .dmg asset (Apple Silicon only).
-update_nox() {
-    local version="$1" file="$2" arm
-    arm="$(gh release view "v$version" -R pwittchen/nox --json assets \
-        -q '.assets[] | select(.name == "nox-macos-aarch64.dmg") | .digest' |
+# Rewrites the version and checksum of Casks/<name>.rb for <version>, from the
+# digest GitHub records for the release's <name>-macos-aarch64.dmg asset (Apple
+# Silicon only).
+update_arm_cask() {
+    local name="$1" version="$2" file="$3" arm
+    arm="$(gh release view "v$version" -R "pwittchen/$name" --json assets \
+        -q ".assets[] | select(.name == \"$name-macos-aarch64.dmg\") | .digest" |
         sed -n 's/^sha256:\([0-9a-f]\{64\}\)$/\1/p')"
     if [ -z "$arm" ]; then
-        echo "error: v$version has no sha256 digest for nox-macos-aarch64.dmg" >&2; exit 1
+        echo "error: v$version has no sha256 digest for $name-macos-aarch64.dmg" >&2; exit 1
     fi
     sed -e "s/^\( *version \)\".*\"$/\1\"$version\"/" \
         -e "s/^\( *sha256 \)\"[0-9a-f]*\"$/\1\"$arm\"/" \
@@ -153,7 +155,7 @@ update() {
             rm -rf "$work"
             ;;
         kayet) update_kayet "$latest" "$file" ;;
-        nox) update_nox "$latest" "$file" ;;
+        nodio | nox) update_arm_cask "$formula" "$latest" "$file" ;;
     esac
 
     if command -v brew >/dev/null; then

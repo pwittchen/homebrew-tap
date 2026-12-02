@@ -38,6 +38,7 @@ file over `Formula/jrs.rb` verbatim.
 | Cask | Source repo | Where the cask comes from |
 | --- | --- | --- |
 | `kayet` | [pwittchen/kayet](https://github.com/pwittchen/kayet) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
+| `nodio` | [pwittchen/nodio](https://github.com/pwittchen/nodio) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `nox` | [pwittchen/nox](https://github.com/pwittchen/nox) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 
 ### kayet
@@ -51,6 +52,19 @@ edited here. A bump only touches `version` and the two `sha256`s, taken from the
   it unless `--greedy` is given, so a stale `version` here breaks nothing.
 - `zap` must never trash `~/.kayet` as a whole: the default workspace, with the
   user's notes, is `~/.kayet/workspace`.
+
+### nodio
+
+`Casks/nodio.rb` installs the signed, notarized `nodio-macos-aarch64.dmg` of a
+release (Apple Silicon only, macOS 14+), plus the `nodio` command (the app
+binary in `nodio.app/Contents/MacOS`, used as `nodio mcp`). A bump touches
+`version` and the single `sha256`, taken from the release asset's `digest`
+(same code path as nox). nodio only checks for updates, it doesn't install
+them, so no `auto_updates`. Each nodio release starts the Update formulae
+workflow from its `release.yml` (`HOMEBREW_TAP_TOKEN` secret in pwittchen/nodio).
+
+- `zap` must never trash `~/.nodio` as a whole: the default workspace, with the
+  user's notes, is `~/.nodio/workspace`.
 
 ### nox
 
