@@ -19,6 +19,7 @@ cask "horin" do
   depends_on macos: :sonoma
 
   app "horin.app"
+  binary "#{appdir}/horin.app/Contents/MacOS/horin"
 
   zap trash: [
     "~/.horin",
