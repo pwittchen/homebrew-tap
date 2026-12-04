@@ -1,9 +1,9 @@
 cask "horin" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.1.0"
-  sha256 arm:   "e1a36f2701fc961ca9076c33d9f524f43bfb38be5344ae26825ee792fb815863",
-         intel: "16b48d9a2325610e780943fd5ce3248c13d82a52647185bfb4ec4c3bc4609337"
+  version "0.1.1"
+  sha256 arm:   "5028aa9602898925606439bcb4550f87ffd79377f0f13d1ea3c403c2fc9e4675",
+         intel: "4b9cb61687030389f3e260330196b722bad518c8ebbcae924bb930766f2517ac"
 
   url "https://github.com/pwittchen/horin/releases/download/v#{version}/horin-macos-#{arch}.dmg"
   name "horin"
