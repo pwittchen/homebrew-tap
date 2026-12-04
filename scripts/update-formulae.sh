@@ -17,6 +17,7 @@ cd "$(dirname "$0")/.."
 repo_of() {
     case "$1" in
         jrs) echo pwittchen/jrs ;;
+        horin) echo pwittchen/horin ;;
         kayet) echo pwittchen/kayet ;;
         nodio) echo pwittchen/nodio ;;
         nox) echo pwittchen/nox ;;
@@ -61,13 +62,14 @@ fetch_jrs() {
     rm -rf "$work"
 }
 
-# Rewrites the version and checksums of Casks/kayet.rb for <version>, from the
-# digests GitHub records for the release's .dmg assets.
-update_kayet() {
-    local version="$1" file="$2" arm intel
+# Rewrites the version and checksums of Casks/<name>.rb for <version>, from the
+# digests GitHub records for the release's <name>-macos-{aarch64,x86_64}.dmg
+# assets (Apple Silicon and Intel).
+update_dual_cask() {
+    local name="$1" version="$2" file="$3" arm intel
     digest() {
-        gh release view "v$version" -R pwittchen/kayet --json assets \
-            -q ".assets[] | select(.name == \"kayet-macos-$1.dmg\") | .digest" |
+        gh release view "v$version" -R "pwittchen/$name" --json assets \
+            -q ".assets[] | select(.name == \"$name-macos-$1.dmg\") | .digest" |
             sed -n 's/^sha256:\([0-9a-f]\{64\}\)$/\1/p'
     }
     arm="$(digest aarch64)"
@@ -154,7 +156,7 @@ update() {
             verify "$file" "$latest" "$work/SHA256SUMS"
             rm -rf "$work"
             ;;
-        kayet) update_kayet "$latest" "$file" ;;
+        horin | kayet) update_dual_cask "$formula" "$latest" "$file" ;;
         nodio | nox) update_arm_cask "$formula" "$latest" "$file" ;;
     esac
 

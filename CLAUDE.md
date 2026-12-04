@@ -37,9 +37,22 @@ file over `Formula/jrs.rb` verbatim.
 
 | Cask | Source repo | Where the cask comes from |
 | --- | --- | --- |
+| `horin` | [pwittchen/horin](https://github.com/pwittchen/horin) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `kayet` | [pwittchen/kayet](https://github.com/pwittchen/kayet) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `nodio` | [pwittchen/nodio](https://github.com/pwittchen/nodio) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `nox` | [pwittchen/nox](https://github.com/pwittchen/nox) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
+
+### horin
+
+`Casks/horin.rb` installs the signed, notarized `.dmg` of a release
+(`horin-macos-{aarch64,x86_64}.dmg`, macOS 14+). A bump touches `version` and the
+two `sha256`s, taken from the release assets' `digest` (same code path as kayet).
+horin updates itself in place, hence `auto_updates true`. Each horin release
+starts the Update formulae workflow from its `release.yml` (`HOMEBREW_TAP_TOKEN`
+secret in pwittchen/horin). The committed `version "0.0.0"` and placeholder
+checksums are replaced by the first release.
+
+- `~/.horin` holds only config and user themes, so `zap` trashes it whole.
 
 ### kayet
 
