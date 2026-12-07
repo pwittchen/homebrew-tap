@@ -1,6 +1,6 @@
 cask "nodio" do
-  version "0.5.2"
-  sha256 "9f8d4d4a15c96980a3e1b1976f74ba924fcee432cabf76a4af9eb3b31170d1d7"
+  version "0.5.3"
+  sha256 "2c54c65d16b9ba7910df61c39c5c71582f233de730de6d90f97cef157df10438"
 
   url "https://github.com/pwittchen/nodio/releases/download/v#{version}/nodio-macos-aarch64.dmg"
   name "nodio"
