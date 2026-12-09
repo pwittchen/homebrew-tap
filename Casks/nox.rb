@@ -1,6 +1,6 @@
 cask "nox" do
-  version "0.4.1"
-  sha256 "4b67842a367bdfff7119cc4e3b1daa6f4fef148abd3b2405df863d00746f7a80"
+  version "0.5.0"
+  sha256 "29d26192531a645ba00d090c8a4e678f3d6798ff591948dadfeab0d70fdab887"
 
   url "https://github.com/pwittchen/nox/releases/download/v#{version}/nox-macos-aarch64.dmg"
   name "nox"
