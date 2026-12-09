@@ -5,23 +5,23 @@ class Jrs < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/pwittchen/jrs/releases/download/v0.16.0/jrs-aarch64-apple-darwin.tar.gz"
-      sha256 "691018fc5f29eb2ae8aa1d9fa41233dd8f3a59d9359de5af12c9bd3a2277f6d2"
+      url "https://github.com/pwittchen/jrs/releases/download/v0.16.1/jrs-aarch64-apple-darwin.tar.gz"
+      sha256 "0eb840dc34dd8c84762f766f4bbd25b6c402f248e39370d923ecf8781557745b"
     end
     on_intel do
-      url "https://github.com/pwittchen/jrs/releases/download/v0.16.0/jrs-x86_64-apple-darwin.tar.gz"
-      sha256 "e42d9ebc434fde3248bc90965d0523c79ab3ac78792f7175e900dda60d65cd63"
+      url "https://github.com/pwittchen/jrs/releases/download/v0.16.1/jrs-x86_64-apple-darwin.tar.gz"
+      sha256 "0a39bb073555b07cecd5d5aed95a1cfb46205e2ef5b4bee9c1190db07fdf4ae5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/pwittchen/jrs/releases/download/v0.16.0/jrs-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "50188d1453e75a390ba31af9f5382b314a49a1c7d118aba13d1ae61c191c19e4"
+      url "https://github.com/pwittchen/jrs/releases/download/v0.16.1/jrs-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "ba3999bce4e6461be0e87dc92d926c3f9789f75dc79e4be3b1fcb05e55dab241"
     end
     on_intel do
-      url "https://github.com/pwittchen/jrs/releases/download/v0.16.0/jrs-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "ddd08ce16c3feb9209932c4486ee255c3725ab519bedd85dd7061ee00ee0684a"
+      url "https://github.com/pwittchen/jrs/releases/download/v0.16.1/jrs-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "4e8453ff66698e61f8dea8ef6a2cf6fcb4b45a17c294e7f72ca57b0ec1fdff20"
     end
   end
 
