@@ -5,7 +5,9 @@
 #
 #   scripts/update-formulae.sh [name] [version]
 #
-# With no arguments everything in Formula/ and Casks/ is updated. A version
+# With no arguments everything in Formula/ and Casks/ is updated. `aictl` covers
+# the aictl and aictl-server formulae and the aictl-desktop cask, which share a
+# release. A version
 # (X.Y.Z) pins that release instead of the latest one. Needs `gh` (authenticated,
 # or GH_TOKEN set); runs `brew style` when brew is available.
 
@@ -16,6 +18,7 @@ cd "$(dirname "$0")/.."
 # The source repo of a formula.
 repo_of() {
     case "$1" in
+        aictl | aictl-server | aictl-desktop) echo pwittchen/aictl ;;
         jrs) echo pwittchen/jrs ;;
         horin) echo pwittchen/horin ;;
         kayet) echo pwittchen/kayet ;;
@@ -62,14 +65,39 @@ fetch_jrs() {
     rm -rf "$work"
 }
 
+# Rewrites the urls and checksums of an aictl formula for <version>, from the
+# digests GitHub records for the release's assets.
+update_aictl_formula() {
+    local version="$1" file="$2" sums
+    sums="$(mktemp)"
+    gh release view "v$version" -R pwittchen/aictl --json assets \
+        -q '.assets[] | "\(.digest | ltrimstr("sha256:"))  \(.name)"' > "$sums"
+    awk -v version="$version" -v sums="$sums" '
+        BEGIN { while ((getline line < sums) > 0) { split(line, f, /  /); sum[f[2]] = f[1] } }
+        /^ *url "/ {
+            sub(/\/releases\/download\/v[^\/]*\//, "/releases/download/v" version "/")
+            asset = $2; gsub(/"/, "", asset); sub(/.*\//, "", asset)
+        }
+        /^ *sha256 "/ { sub(/"[0-9a-f]*"/, "\"" sum[asset] "\"") }
+        { print }' "$file" > "$file.new"
+    if grep -q 'sha256 ""' "$file.new"; then
+        rm -f "$file.new" "$sums"
+        echo "error: v$version lacks an asset of $file, or its sha256 digest" >&2; exit 1
+    fi
+    mv "$file.new" "$file"
+    verify "$file" "$version" "$sums"
+    rm -f "$sums"
+}
+
 # Rewrites the version and checksums of Casks/<name>.rb for <version>, from the
-# digests GitHub records for the release's <name>-macos-{aarch64,x86_64}.dmg
-# assets (Apple Silicon and Intel).
+# digests GitHub records for the release's <prefix>-{aarch64,x86_64}.dmg assets
+# (Apple Silicon and Intel). The prefix defaults to <name>-macos.
 update_dual_cask() {
-    local name="$1" version="$2" file="$3" arm intel
+    local name="$1" version="$2" file="$3" prefix="${4:-$1-macos}" repo arm intel
+    repo="$(repo_of "$name")"
     digest() {
-        gh release view "v$version" -R "pwittchen/$name" --json assets \
-            -q ".assets[] | select(.name == \"$name-macos-$1.dmg\") | .digest" |
+        gh release view "v$version" -R "$repo" --json assets \
+            -q ".assets[] | select(.name == \"$prefix-$1.dmg\") | .digest" |
             sed -n 's/^sha256:\([0-9a-f]\{64\}\)$/\1/p'
     }
     arm="$(digest aarch64)"
@@ -156,6 +184,8 @@ update() {
             verify "$file" "$latest" "$work/SHA256SUMS"
             rm -rf "$work"
             ;;
+        aictl | aictl-server) update_aictl_formula "$latest" "$file" ;;
+        aictl-desktop) update_dual_cask "$formula" "$latest" "$file" aictl-desktop-darwin ;;
         horin | kayet) update_dual_cask "$formula" "$latest" "$file" ;;
         nodio | nox) update_arm_cask "$formula" "$latest" "$file" ;;
     esac
@@ -172,6 +202,10 @@ update() {
 
 if [ $# -gt 0 ] && [ "$1" != all ]; then
     update "$1" "${2:-}"
+    if [ "$1" = aictl ]; then
+        update aictl-server "${2:-}"
+        update aictl-desktop "${2:-}"
+    fi
 else
     [ $# -lt 2 ] || [ -z "$2" ] || { echo "error: a version needs a name" >&2; exit 2; }
     for f in Formula/*.rb Casks/*.rb; do

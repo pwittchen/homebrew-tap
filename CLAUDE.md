@@ -15,7 +15,25 @@ as `brew install pwittchen/tap/<formula>` or
 
 | Formula | Source repo | Where the formula comes from |
 | --- | --- | --- |
+| `aictl` | [pwittchen/aictl](https://github.com/pwittchen/aictl) | Hand-written; `update-formulae.sh` bumps the urls and `sha256`s |
+| `aictl-server` | [pwittchen/aictl](https://github.com/pwittchen/aictl) | Same as `aictl` |
 | `jrs` | [pwittchen/jrs](https://github.com/pwittchen/jrs) | Generated per release by `packaging/manifests.sh` in the jrs repo |
+
+### aictl
+
+`Formula/aictl.rb` installs the prebuilt CLI of a release (macOS/Linux × arm/intel;
+Windows runs the Linux one in WSL). A bump touches the version in the four `url`s
+and their `sha256`s, taken from the release assets' `digest`.
+
+- On Apple Silicon the binary goes to `libexec` next to `mlx.metallib`, with a
+  wrapper in `bin`: MLX looks for the library beside the binary.
+- On Linux the binary has no rpath, so `patchelf` points it at Homebrew's `dbus`
+  and `gcc` libraries.
+- `Formula/aictl-server.rb` (the HTTP server) and the `aictl-desktop` cask (the
+  macOS app) come from the same release. `update-formulae.sh aictl` updates all
+  three, and each aictl release starts the
+  Update formulae workflow with it from its `release.yml` (`HOMEBREW_TAP_TOKEN`
+  secret in pwittchen/aictl).
 
 ### jrs
 
@@ -37,10 +55,21 @@ file over `Formula/jrs.rb` verbatim.
 
 | Cask | Source repo | Where the cask comes from |
 | --- | --- | --- |
+| `aictl-desktop` | [pwittchen/aictl](https://github.com/pwittchen/aictl) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `horin` | [pwittchen/horin](https://github.com/pwittchen/horin) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `kayet` | [pwittchen/kayet](https://github.com/pwittchen/kayet) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `nodio` | [pwittchen/nodio](https://github.com/pwittchen/nodio) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
 | `nox` | [pwittchen/nox](https://github.com/pwittchen/nox) | Hand-written; `update-formulae.sh` bumps `version` and `sha256` |
+
+### aictl-desktop
+
+`Casks/aictl-desktop.rb` installs the signed, notarized `.dmg` of an aictl release
+(`aictl-desktop-darwin-{aarch64,x86_64}.dmg`, macOS 14+ on Apple Silicon, 13+ on
+Intel). A bump touches `version` and the two `sha256`s (same code path as kayet).
+The app updates itself in place, hence `auto_updates true`.
+
+- `zap` must never trash `~/.aictl`: the CLI shares it, and it holds keys,
+  sessions and the default workspace, `~/.aictl/workspace`.
 
 ### horin
 
