@@ -1,9 +1,9 @@
 cask "aictl-desktop" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.50.0"
-  sha256 arm:   "c8a706837b5c0a621fc55435238d49e73520dacf53bce0711b483843ca66a7ee",
-         intel: "60dbdd590ebe737b7ba0eeb059f095ca6535a66e8e754ab31ca44f6d0b5c6a2b"
+  version "0.51.0"
+  sha256 arm:   "14836a5565ac5ac83543577b1cd25f63bc04920e6cc3efbcf236149fc74068d6",
+         intel: "2ff747382ad521a6dc19bb5eea3d65dc5b7eeb02d9959462baffd02262cb4ebf"
 
   on_arm do
     depends_on macos: :sonoma
