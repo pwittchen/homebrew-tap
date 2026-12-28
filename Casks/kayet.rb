@@ -8,7 +8,7 @@ cask "kayet" do
   url "https://github.com/pwittchen/kayet/releases/download/v#{version}/kayet-macos-#{arch}.dmg"
   name "kayet"
   desc "Minimalistic text editor"
-  homepage "https://getkayet.app/"
+  homepage "https://wittchen.io/p/kayet/"
 
   livecheck do
     url :url

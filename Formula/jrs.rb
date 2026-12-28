@@ -1,6 +1,6 @@
 class Jrs < Formula
   desc "Java build system written in Rust"
-  homepage "https://getjrs.dev"
+  homepage "https://wittchen.io/p/jrs/"
   license "Apache-2.0"
 
   on_macos do

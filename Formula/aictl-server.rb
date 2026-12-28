@@ -1,6 +1,6 @@
 class AictlServer < Formula
   desc "OpenAI-compatible HTTP proxy for LLM providers"
-  homepage "https://aictl.app"
+  homepage "https://wittchen.io/p/aictl/"
   license "PolyForm-Noncommercial-1.0.0"
 
   on_macos do

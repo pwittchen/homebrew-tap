@@ -1,6 +1,6 @@
 class Aictl < Formula
   desc "AI agent for the terminal"
-  homepage "https://aictl.app"
+  homepage "https://wittchen.io/p/aictl/"
   license "PolyForm-Noncommercial-1.0.0"
 
   on_macos do

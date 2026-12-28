@@ -16,7 +16,7 @@ cask "aictl-desktop" do
       verified: "github.com/pwittchen/aictl/"
   name "aictl"
   desc "AI agent for the desktop"
-  homepage "https://aictl.app/"
+  homepage "https://wittchen.io/p/aictl/"
 
   livecheck do
     url :url
