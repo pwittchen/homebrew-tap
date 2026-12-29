@@ -5,14 +5,14 @@ class AictlServer < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/pwittchen/aictl/releases/download/v0.51.0/aictl-server-darwin-aarch64"
-      sha256 "6304ab071232d0d0022bebd49303cc7ad2377a7f78e9147c0d6a48d0f0cd32b4"
+      url "https://github.com/pwittchen/aictl/releases/download/v0.51.1/aictl-server-darwin-aarch64"
+      sha256 "92ed247ed41b7d48a309c396d2f84ca106e86c89e42a13700d17e9e8b87dbbeb"
 
       depends_on macos: :sonoma
     end
     on_intel do
-      url "https://github.com/pwittchen/aictl/releases/download/v0.51.0/aictl-server-darwin-x86_64"
-      sha256 "c85df698650301ae23ee98d3c42429f1551e2947af6091669a94914a96b1c03a"
+      url "https://github.com/pwittchen/aictl/releases/download/v0.51.1/aictl-server-darwin-x86_64"
+      sha256 "60982c346e669870365867cf87d98d57cbf277e1a87846e8dff41da7abebe61f"
     end
   end
 
@@ -23,12 +23,12 @@ class AictlServer < Formula
     depends_on "gcc" # libstdc++
 
     on_arm do
-      url "https://github.com/pwittchen/aictl/releases/download/v0.51.0/aictl-server-linux-aarch64"
-      sha256 "ff8e9c7aec85b8526610bf48f7468144b4e8357db01eff3092a4274bb43b8293"
+      url "https://github.com/pwittchen/aictl/releases/download/v0.51.1/aictl-server-linux-aarch64"
+      sha256 "af866ea2651850dda7479e5fc881ca0586072420b6a52ac53583e0c0b0c1219d"
     end
     on_intel do
-      url "https://github.com/pwittchen/aictl/releases/download/v0.51.0/aictl-server-linux-x86_64"
-      sha256 "5b44c3c2bc22901521f71583f90c83d5be02a5767f7f00d64c56dc0ab13600b8"
+      url "https://github.com/pwittchen/aictl/releases/download/v0.51.1/aictl-server-linux-x86_64"
+      sha256 "e3fb91470639765fa6fc16b80155f7d23a7d01a03e20d907413ba999e19e31d7"
     end
   end
 
